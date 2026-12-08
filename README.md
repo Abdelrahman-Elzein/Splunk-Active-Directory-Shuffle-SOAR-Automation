@@ -1,10 +1,10 @@
 # 🛡️ Splunk, Active Directory & Shuffle SOAR Automated Incident Response Lab
 
 [![SOC Automation](https://img.shields.io/badge/SOC-Automation-blue.svg)](https://github.com/Abdelrahman-Elzein/Splunk-Active-Directory-Shuffle-SOAR-Automation)
-[![SIEM](https://img.shields.io/badge/SIEM-Splunk%20Enterprise-65a637.svg)](https://www.splunk.com/)
+[![SIEM](https://img.shields.io/badge/SIEM-Splunk%20Enterprise-000000.svg)](https://www.splunk.com/)
 [![SOAR](https://img.shields.io/badge/SOAR-Shuffle%20Cloud%20%26%20Orborus-orange.svg)](https://shuffler.io/)
-[![Directory Service](https://img.shields.io/badge/Directory-Active%20Directory-0078d4.svg)](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/get-started/virtual-dc/active-directory-domain-services-overview)
-[![ChatOps](https://img.shields.io/badge/ChatOps-Slack%20API-4a154b.svg)](https://api.slack.com/)
+[![Identity](https://img.shields.io/badge/Directory-Active%20Directory-0078d4.svg)](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/get-started/virtual-dc/active-directory-domain-services-overview)
+[![ChatOps](https://img.shields.io/badge/ChatOps-Slack%20OAuth2-4A154B.svg)](https://api.slack.com/)
 
 An end-to-end hybrid **Security Orchestration, Automation, and Response (SOAR)** engineering lab integrating **Splunk Enterprise SIEM**, **Shuffle Cloud & On-Premises Orborus Worker**, **Slack ChatOps**, and **Active Directory** to automatically detect unauthorized Remote Desktop Protocol (RDP) logons, route human-in-the-loop analyst approval decisions, and execute closed-loop Active Directory account containment.
 
@@ -12,37 +12,38 @@ An end-to-end hybrid **Security Orchestration, Automation, and Response (SOAR)**
 
 ## 📋 Table of Contents
 
-- [🏗️ Topology & Architecture](#️-topology--architecture)
-- [🌐 Lab Architecture & Network Setup](#-lab-architecture--network-setup)
-- [📚 Base Setup & Reference Documentation](#-base-setup--reference-documentation)
-- [⚙️ Implementation Steps](#️-implementation-steps)
-  - [1. Install and Harden Splunk Enterprise on Ubuntu 24.04](#1-install-and-harden-splunk-enterprise-on-ubuntu-2404)
-  - [2. Configure Splunk Receiving Port](#2-configure-splunk-receiving-port)
-  - [3. Create Dedicated Active Directory Index](#3-create-dedicated-active-directory-index)
-  - [4. Install Splunk Add-on for Microsoft Windows](#4-install-splunk-add-on-for-microsoft-windows)
-  - [5. Deploy and Configure Splunk Universal Forwarders](#5-deploy-and-configure-splunk-universal-forwarders)
-  - [6. Verify Log Ingestion in Splunk Search](#6-verify-log-ingestion-in-splunk-search)
-  - [7. Enable Remote Desktop (RDP) on the Windows 10 Endpoint](#7-enable-remote-desktop-rdp-on-the-windows-10-endpoint)
-  - [8. Create Shuffle Cloud Workflow and Webhook Trigger](#8-create-shuffle-cloud-workflow-and-webhook-trigger)
-  - [9. Configure Splunk RDP Detection Query and Webhook Alert](#9-configure-splunk-rdp-detection-query-and-webhook-alert)
-  - [10. Create Dedicated Slack Alert Channel](#10-create-dedicated-slack-alert-channel)
-  - [11. Configure Slack App and OAuth2 Authentication](#11-configure-slack-app-and-oauth2-authentication)
-  - [12. Install Docker Engine on the Splunk Ubuntu VM](#12-install-docker-engine-on-the-splunk-ubuntu-vm)
-  - [13. Create On-Premises Location and Deploy Shuffle Orborus](#13-create-on-premises-location-and-deploy-shuffle-orborus)
-  - [14. Create Local Active Directory Workflow](#14-create-local-active-directory-workflow)
-  - [15. Create Analyst Decision Webhook](#15-create-analyst-decision-webhook)
-  - [16. Configure Interactive Slack Alert and Approval Links](#16-configure-interactive-slack-alert-and-approval-links)
-  - [17. Configure Decision Routing Node](#17-configure-decision-routing-node)
-  - [18. Configure Active Directory User Disablement Node](#18-configure-active-directory-user-disablement-node)
-  - [19. Configure Alert Dismissal Notification (Slack Node)](#19-configure-alert-dismissal-notification-slack-node)
-  - [20. Configure Conditional Branching Rules](#20-configure-conditional-branching-rules)
-  - [21. Verify Account Disablement via Active Directory Attributes](#21-verify-account-disablement-via-active-directory-attributes)
-  - [22. Configure Account Disabled Confirmation Notification (Slack Node)](#22-configure-account-disabled-confirmation-notification-slack-node)
-  - [23. Configure Post-Containment Verification Condition](#23-configure-post-containment-verification-condition)
-- [🧪 End-to-End Validation Test](#-end-to-end-validation-test)
-  - [Scenario A: Analyst Approves Account Disablement (`Approve`)](#scenario-a-analyst-approves-account-disablement-approve)
-  - [Account Recovery (Resetting the Test User Between Scenarios)](#account-recovery-resetting-the-test-user-between-scenarios)
-  - [Scenario B: Analyst Declines Account Disablement (`Decline`)](#scenario-b-analyst-declines-account-disablement-decline)
+* [🏗️ Topology & Architecture](#️-topology--architecture)
+* [🌐 Lab Architecture & Network Setup](#-lab-architecture--network-setup)
+* [📚 Base Setup & Reference Documentation](#-base-setup--reference-documentation)
+* [⚙️ Implementation Steps](#️-implementation-steps)
+  * [1. Install and Harden Splunk Enterprise on Ubuntu 24.04](#1-install-and-harden-splunk-enterprise-on-ubuntu-2404)
+  * [2. Configure Splunk Receiving Port](#2-configure-splunk-receiving-port)
+  * [3. Create Dedicated Active Directory Index](#3-create-dedicated-active-directory-index)
+  * [4. Install Splunk Add-on for Microsoft Windows](#4-install-splunk-add-on-for-microsoft-windows)
+  * [5. Deploy and Configure Splunk Universal Forwarders](#5-deploy-and-configure-splunk-universal-forwarders)
+  * [6. Verify Log Ingestion in Splunk Search](#6-verify-log-ingestion-in-splunk-search)
+  * [7. Enable Remote Desktop (RDP) on the Windows 10 Endpoint](#7-enable-remote-desktop-rdp-on-the-windows-10-endpoint)
+  * [8. Create Shuffle Cloud Workflow and Webhook Trigger](#8-create-shuffle-cloud-workflow-and-webhook-trigger)
+  * [9. Configure Splunk RDP Detection Query and Webhook Alert](#9-configure-splunk-rdp-detection-query-and-webhook-alert)
+  * [10. Create Dedicated Slack Alert Channel](#10-create-dedicated-slack-alert-channel)
+  * [11. Configure Slack App and OAuth2 Authentication](#11-configure-slack-app-and-oauth2-authentication)
+  * [12. Install Docker Engine on the Splunk Ubuntu VM](#12-install-docker-engine-on-the-splunk-ubuntu-vm)
+  * [13. Create On-Premises Location and Deploy Shuffle Orborus](#13-create-on-premises-location-and-deploy-shuffle-orborus)
+  * [14. Create Local Active Directory Workflow](#14-create-local-active-directory-workflow)
+  * [15. Create Analyst Decision Webhook](#15-create-analyst-decision-webhook)
+  * [16. Configure Interactive Slack Alert and Approval Links](#16-configure-interactive-slack-alert-and-approval-links)
+  * [17. Configure Decision Routing Node](#17-configure-decision-routing-node)
+  * [18. Configure Active Directory User Disablement Node](#18-configure-active-directory-user-disablement-node)
+  * [19. Configure Alert Dismissal Notification (Slack Node)](#19-configure-alert-dismissal-notification-slack-node)
+  * [20. Configure Conditional Branching Rules](#20-configure-conditional-branching-rules)
+  * [21. Verify Account Disablement via Active Directory Attributes](#21-verify-account-disablement-via-active-directory-attributes)
+  * [22. Configure Account Disabled Confirmation Notification (Slack Node)](#22-configure-account-disabled-confirmation-notification-slack-node)
+  * [23. Configure Post-Containment Verification Condition](#23-configure-post-containment-verification-condition)
+* [🧪 End-to-End Validation Test](#-end-to-end-validation-test)
+  * [Scenario A: Analyst Approves Account Disablement (`Approve`)](#scenario-a-analyst-approves-account-disablement-approve)
+  * [Account Recovery (Resetting the Test User Between Scenarios)](#account-recovery-resetting-the-test-user-between-scenarios)
+  * [Scenario B: Analyst Declines Account Disablement (`Decline`)](#scenario-b-analyst-declines-account-disablement-decline)
+* [👤 Author](#-author)
 
 ---
 
@@ -160,7 +161,7 @@ cd "C:\Program Files\SplunkUniversalForwarder\bin"
 
 | Windows 10 Endpoint — UF Installation | Windows 10 Endpoint — `inputs.conf` Configuration |
 | :---: | :---: |
-| ![Installed Splunk UF on Windows 10](Screenshots/06%20Installed-Splunk-UF-On-Win10Endpoint.png) | ![Configured inputs.conf on Windows 10](Screenshots/07%20Created-And-Configured-inputs.conf-File-On-Win10Endpoint.png) |
+| ![Installed Splunk UF on Win10 Endpoint](Screenshots/06%20Installed-Splunk-UF-On-Win10Endpoint.png) | ![Configured inputs.conf on Win10 Endpoint](Screenshots/07%20Created-And-Configured-inputs.conf-File-On-Win10Endpoint.png) |
 
 | Domain Controller — UF Installation | Domain Controller — `inputs.conf` Configuration |
 | :---: | :---: |
@@ -178,7 +179,7 @@ In the Splunk Enterprise web GUI, I navigated to **Search & Reporting** and quer
 ### 7. Enable Remote Desktop (RDP) on the Windows 10 Endpoint
 To simulate the unauthorized remote access scenario on the domain-joined Windows 10 host, I navigated to **Windows Settings -> Update & Security -> For Developers -> Remote Desktop -> Show Settings**, selected **Allow remote connections to this computer** (with Network Level Authentication enabled), and clicked **Apply** so external RDP connections could be tested.
 
-![Enabled RDP on Windows 10 Endpoint](Screenshots/11%20Enabled-RDP-On-Win10Endpoint.png)
+![Enabled RDP on Win10 Endpoint](Screenshots/11%20Enabled-RDP-On-Win10Endpoint.png)
 
 ---
 
@@ -187,7 +188,7 @@ I logged into **Shuffle Cloud** (`shuffler.io`), created a new workflow named `S
 
 | Created New Cloud Workflow | Added Webhook Trigger (`Splunk_Alerts`) |
 | :---: | :---: |
-| ![Created New Cloud Workflow](Screenshots/12%20Shuffle-Created-New-Cloud-Workflow.png) | ![Added Webhook Trigger](Screenshots/13%20Shuffle-Added-A-New-Webhook.png) |
+| ![Shuffle Created New Cloud Workflow](Screenshots/12%20Shuffle-Created-New-Cloud-Workflow.png) | ![Shuffle Added a New Webhook](Screenshots/13%20Shuffle-Added-A-New-Webhook.png) |
 
 ---
 
@@ -217,7 +218,7 @@ Next, I clicked **Save As -> Alert**, named the alert `A-Elzein_Unauthorized_Suc
 ### 10. Create Dedicated Slack Alert Channel
 In my Slack workspace, I created a new public channel named `#splunk_alerts` to receive automated SIEM notifications and copied its Channel ID for the Shuffle integration.
 
-![Created New Public Slack Channel](Screenshots/18%20Created-A-New-Public-Slack-Channel.png)
+![Created a New Public Slack Channel](Screenshots/18%20Created-A-New-Public-Slack-Channel.png)
 
 ---
 
@@ -226,15 +227,15 @@ In Shuffle, I added a Slack node to the workflow and named it `Alert-Notificatio
 
 | Added Slack Node in Shuffle | Slack App Creation — Step 1 |
 | :---: | :---: |
-| ![Added Slack Node](Screenshots/19%20Added-A-New-Slack-Node.png) | ![Slack App Config 1](Screenshots/20%20Created-And-Configured-New-Slack-App-1.png) |
+| ![Added a New Slack Node](Screenshots/19%20Added-A-New-Slack-Node.png) | ![Created and Configured New Slack App 1](Screenshots/20%20Created-And-Configured-New-Slack-App-1.png) |
 
 | Slack App OAuth & Scopes — Step 2 | Slack App OAuth & Scopes — Step 3 |
 | :---: | :---: |
-| ![Slack App Config 2](Screenshots/21%20Created-And-Configured-New-Slack-App-2.png) | ![Slack App Config 3](Screenshots/22%20Created-And-Configured-New-Slack-App-3.png) |
+| ![Created and Configured New Slack App 2](Screenshots/21%20Created-And-Configured-New-Slack-App-2.png) | ![Created and Configured New Slack App 3](Screenshots/22%20Created-And-Configured-New-Slack-App-3.png) |
 
 | Slack App Credentials — Step 4 | Shuffle Slack Authentication — Step 5 |
 | :---: | :---: |
-| ![Slack App Config 4](Screenshots/23%20Created-And-Configured-New-Slack-App-4.png) | ![Slack App Config 5](Screenshots/24%20Created-And-Configured-New-Slack-App-5.png) |
+| ![Created and Configured New Slack App 4](Screenshots/23%20Created-And-Configured-New-Slack-App-4.png) | ![Created and Configured New Slack App 5](Screenshots/24%20Created-And-Configured-New-Slack-App-5.png) |
 
 ---
 
@@ -250,25 +251,25 @@ In Shuffle, I navigated to **Admin -> Locations** in the left sidebar, created a
 
 | Create Location (`Local-SOC-Lab`) — Step 1 | Copy Docker Command — Step 2 |
 | :---: | :---: |
-| ![Create On-Prem Location 1](Screenshots/26%20Created-New-Shuffle-Onprem-Location-1.png) | ![Create On-Prem Location 2](Screenshots/27%20Created-New-Shuffle-Onprem-Location-2.png) |
+| ![Created New Shuffle On-Prem Location 1](Screenshots/26%20Created-New-Shuffle-Onprem-Location-1.png) | ![Created New Shuffle On-Prem Location 2](Screenshots/27%20Created-New-Shuffle-Onprem-Location-2.png) |
 
 | Run Orborus Container — Step 3 | Verify `Running` Status — Step 4 |
 | :---: | :---: |
-| ![Create On-Prem Location 3](Screenshots/28%20Created-New-Shuffle-Onprem-Location-3.png) | ![Create On-Prem Location 4](Screenshots/29%20Created-New-Shuffle-Onprem-Location-4.png) |
+| ![Created New Shuffle On-Prem Location 3](Screenshots/28%20Created-New-Shuffle-Onprem-Location-3.png) | ![Created New Shuffle On-Prem Location 4](Screenshots/29%20Created-New-Shuffle-Onprem-Location-4.png) |
 
 ---
 
 ### 14. Create Local Active Directory Workflow
 Next, I created a new workflow named `Splunk-AD-Local` and assigned its runtime location to `Local-SOC-Lab` so its actions execute directly on my on-premises Docker worker and can reach the Domain Controller.
 
-![Created New On-Prem Workflow](Screenshots/30%20Created-A-New-Onprem-Workflow.png)
+![Created a New On-Prem Workflow](Screenshots/30%20Created-A-New-Onprem-Workflow.png)
 
 ---
 
 ### 15. Create Analyst Decision Webhook
 Inside the local `Splunk-AD-Local` workflow, I added a webhook trigger node named `AD_User_Disable_Approval_Webhook`, started the listener, and copied its webhook URL. This single endpoint serves as the base URL for two interactive decision links (`Approve` and `Decline`) embedded in the Slack alert message.
 
-![Added AD User Disable Approval Webhook](Screenshots/31%20Added-New-AD-User-Disable-Approval-Webhook-To-OnPrem-Workflow.png)
+![Added New AD User Disable Approval Webhook](Screenshots/31%20Added-New-AD-User-Disable-Approval-Webhook-To-OnPrem-Workflow.png)
 
 ---
 
@@ -289,7 +290,7 @@ Decline (Ignore):
 https://shuffler.io/api/v1/hooks/webhook_<DECISION_WEBHOOK_ID>?decision=decline&user=$exec.result.user
 ```
 
-![Configured Alert-Notification Slack Node](Screenshots/32%20Configured-The-Previous-Slack-Node-Configuration-Tab.png)
+![Configured Slack Node Configuration Tab](Screenshots/32%20Configured-The-Previous-Slack-Node-Configuration-Tab.png)
 
 > **Technical Note — Why a Second Webhook Was Used Instead of Shuffle's User Input Node:** I initially tested Shuffle's built-in **User Input** node (configured with the Email input option) to handle analyst approval. While the node successfully emailed the approval and decline links and displayed *"This form has been answered. You may close this window."* after clicking Continue on the `frontend_continue` page, the workflow execution remained permanently stuck in a `WAITING` state (even though copying and opening the `api_continue` or `frontend_continue` URLs directly from the execution debugger worked). To reliably bypass this known platform issue—and also provide a cleaner, single-click experience directly inside Slack—I engineered the custom second-webhook pattern using URL query parameters (`?decision=approve` and `?decision=decline`) shown above.
 
@@ -298,7 +299,7 @@ https://shuffler.io/api/v1/hooks/webhook_<DECISION_WEBHOOK_ID>?decision=decline&
 ### 17. Configure Decision Routing Node
 Inside the local `Splunk-AD-Local` workflow, I added a **Repeat back to me** node named `Decision_Router`, connected the `AD_User_Disable_Approval_Webhook` trigger to it, selected the `Repeat back to me` action, and entered `$exec.decision` in the **Call** field so Shuffle evaluates the analyst's URL query parameter (`approve` or `decline`) for downstream branching.
 
-![Configured Decision_Router Node](Screenshots/33%20Added-And-Configured-Repeat-Back-To-Me-Node.png)
+![Added and Configured Repeat Back To Me Node](Screenshots/33%20Added-And-Configured-Repeat-Back-To-Me-Node.png)
 
 ---
 
@@ -307,7 +308,7 @@ Next, I added an Active Directory node named `AD_Disable_User` in the `Splunk-AD
 
 | Active Directory Authentication Setup (`AD-Auth`) | Active Directory `Disable user` Parameters |
 | :---: | :---: |
-| ![Configured AD Disable User 1](Screenshots/34%20Added-And-Configured-AD-Node-For-Disabling-User-1.png) | ![Configured AD Disable User 2](Screenshots/35%20Added-And-Configured-AD-Node-For-Disabling-User-2.png) |
+| ![Added and Configured AD Node 1](Screenshots/34%20Added-And-Configured-AD-Node-For-Disabling-User-1.png) | ![Added and Configured AD Node 2](Screenshots/35%20Added-And-Configured-AD-Node-For-Disabling-User-2.png) |
 
 ---
 
@@ -320,7 +321,7 @@ Account: $exec.user has NOT been disabled.
 Please investigate the suspicious remote login activity and monitor the account for any further unusual behavior.
 ```
 
-![Configured Notify_Alert_Dismissed Slack Node](Screenshots/36%20Added-And-Configured-Notify-Alert-Dismissed-Slack-Node.png)
+![Added and Configured Notify Alert Dismissed Slack Node](Screenshots/36%20Added-And-Configured-Notify-Alert-Dismissed-Slack-Node.png)
 
 ---
 
@@ -329,18 +330,18 @@ To route the analyst's decision down the appropriate response path, I added cond
 
 | Approve Condition (`$exec.decision equals approve`) — Step 1 | Approve Condition Applied — Step 2 |
 | :---: | :---: |
-| ![Approve Condition 1](Screenshots/37%20Added-Condition-Between-Router-And-AD-Disable-User-1.png) | ![Approve Condition 2](Screenshots/38%20Added-Condition-Between-Router-And-AD-Disable-User-2.png) |
+| ![Condition Between Router and AD Disable User 1](Screenshots/37%20Added-Condition-Between-Router-And-AD-Disable-User-1.png) | ![Condition Between Router and AD Disable User 2](Screenshots/38%20Added-Condition-Between-Router-And-AD-Disable-User-2.png) |
 
 | Decline Condition (`$exec.decision equals decline`) — Step 1 | Decline Condition Applied — Step 2 |
 | :---: | :---: |
-| ![Decline Condition 1](Screenshots/39%20Added-Condition-Between-Router-And-Slack-Notify-Alert-Dismissed-1.png) | ![Decline Condition 2](Screenshots/40%20Added-Condition-Between-Router-And-Slack-Notify-Alert-Dismissed-2.png) |
+| ![Condition Between Router and Notify Alert Dismissed 1](Screenshots/39%20Added-Condition-Between-Router-And-Slack-Notify-Alert-Dismissed-1.png) | ![Condition Between Router and Notify Alert Dismissed 2](Screenshots/40%20Added-Condition-Between-Router-And-Slack-Notify-Alert-Dismissed-2.png) |
 
 ---
 
 ### 21. Verify Account Disablement via Active Directory Attributes
 Inside the local `Splunk-AD-Local` workflow, I added a second Active Directory node named `Get-User-Attributes`, set its function to `User attributes`, and connected `AD_Disable_User` to it. In the **Setup** tab, I selected the existing `AD-Auth` profile, and in the **Configuration** tab, I entered `$exec.user` in the **Samaccountname** field and `CN=Users,DC=AElzein,DC=local` under **Optional Parameters -> Search base** to query the updated user object directly from Active Directory.
 
-![Configured Get-User-Attributes AD Node](Screenshots/41%20Added-And-Configured-New-AD-Get-User-Attributes-Node.png)
+![Added and Configured New AD Get User Attributes Node](Screenshots/41%20Added-And-Configured-New-AD-Get-User-Attributes-Node.png)
 
 ---
 
@@ -351,7 +352,7 @@ Next, I added a third Slack node named `Notify_Account_Disabled` inside the `Spl
 Account: $exec.user has been disabled.
 ```
 
-![Configured Notify_Account_Disabled Slack Node](Screenshots/42%20Added-And-Configured-Notify-Account-Disabled-Slack-Node.png)
+![Added and Configured Notify Account Disabled Slack Node](Screenshots/42%20Added-And-Configured-Notify-Account-Disabled-Slack-Node.png)
 
 ---
 
@@ -360,7 +361,7 @@ Finally, I added a conditional rule on the connecting branch between `Get-User-A
 
 | Post-Containment Condition (`userAccountControl contains ACCOUNTDISABLED`) — Step 1 | Post-Containment Condition Applied — Step 2 |
 | :---: | :---: |
-| ![Post-Containment Condition 1](Screenshots/43%20Added-Condition-Between-Get-User-Attributes-And-Notify-Account-Disabled-1.png) | ![Post-Containment Condition 2](Screenshots/44%20Added-Condition-Between-Get-User-Attributes-And-Notify-Account-Disabled-2.png) |
+| ![Condition Between Get User Attributes and Notify Account Disabled 1](Screenshots/43%20Added-Condition-Between-Get-User-Attributes-And-Notify-Account-Disabled-1.png) | ![Condition Between Get User Attributes and Notify Account Disabled 2](Screenshots/44%20Added-Condition-Between-Get-User-Attributes-And-Notify-Account-Disabled-2.png) |
 
 ---
 
@@ -378,19 +379,19 @@ Before running the validation tests, I created a test domain user account in Act
 
 | Splunk Triggered Alerts View | Splunk SPL Detection Search Results |
 | :---: | :---: |
-| ![Splunk Triggered Alerts](Screenshots/Workflow_Execution_Approved-2.png) | ![Splunk SPL Detection Results](Screenshots/Workflow_Execution_Approved-3.png) |
+| ![Splunk Triggered Alerts](Screenshots/Workflow_Execution_Approved-2.png) | ![Splunk New Search Results](Screenshots/Workflow_Execution_Approved-3.png) |
 
 3. **Cloud Workflow Execution & Interactive Approval Alert in Slack:** Verified in the `Splunk-Active-Directory-Shuffle-SOAR-Automation` execution debugger that `Splunk_Alerts` received the alert payload and executed `Alert-Notification`, posting the alert details (`JW123`, `192.168.8.215`, timestamp) and clickable **Approve** / **Decline** links in `#splunk_alerts`.
 
 | Shuffle Cloud Workflow Execution Debugger | Interactive Approval Alert in Slack |
 | :---: | :---: |
-| ![Cloud Workflow Execution](Screenshots/Workflow_Execution_Approved-4.png) | ![Interactive Approval Alert in Slack](Screenshots/Workflow_Execution_Approved-5.png) |
+| ![Cloud Workflow Execution Debugger](Screenshots/Workflow_Execution_Approved-4.png) | ![Interactive Slack Prompt](Screenshots/Workflow_Execution_Approved-5.png) |
 
 4. **Analyst Clicks Approve & Decision Router Evaluates Approval:** Clicked **Approve (Disable User)** in Slack, triggering the local Shuffle decision webhook with query parameters `?decision=approve&user=JW123` (`"success": true`), and verified in `Splunk-AD-Local` that `Decision_Router` extracted `"approve"` and routed execution down the approval branch.
 
 | Browser Webhook Response (`?decision=approve`) | Local `Decision_Router` Evaluates Approval |
 | :---: | :---: |
-| ![Browser Webhook Approve](Screenshots/Workflow_Execution_Approved-6.png) | ![Decision Router Approve](Screenshots/Workflow_Execution_Approved-7.png) |
+| ![Browser Approve Webhook](Screenshots/Workflow_Execution_Approved-6.png) | ![Decision Router Result Approve](Screenshots/Workflow_Execution_Approved-7.png) |
 
 5. **Active Directory Disable Action Executed & Account Status Verified:** Confirmed in the debugger output that `AD_Disable_User` executed against `sAMAccountName` `JW123` (`"result": 0`, `"description": "success"`), and verified via `Get-User-Attributes` that `userAccountControl` now contained `"ACCOUNTDISABLED"`.
 
@@ -402,7 +403,7 @@ Before running the validation tests, I created a test domain user account in Act
 
 | Slack Confirmation (`Account: JW123 has been disabled.`) | Windows 10 Endpoint Account Lockout |
 | :---: | :---: |
-| ![Slack Account Disabled Confirmation](Screenshots/Workflow_Execution_Approved-10.png) | ![Windows 10 Account Lockout](Screenshots/Workflow_Execution_Approved-11.png) |
+| ![Slack Confirmation Disabled](Screenshots/Workflow_Execution_Approved-10.png) | ![Windows 10 Account Disabled Login Screen](Screenshots/Workflow_Execution_Approved-11.png) |
 
 ---
 
@@ -412,7 +413,7 @@ Before running the validation tests, I created a test domain user account in Act
 
 | Re-enable `JW123` on Domain Controller (`AD-DC01`) | Verify User Access Restored on Windows 10 |
 | :---: | :---: |
-| ![Re-enable JW123 on Domain Controller](Screenshots/Workflow_Execution_Declined-00-Enabling-Disabled-User-1.png) | ![Verify User Access Restored](Screenshots/Workflow_Execution_Declined-00-Enabling-Disabled-User-2.png) |
+| ![Re-enable User on AD-DC01](Screenshots/Workflow_Execution_Declined-00-Enabling-Disabled-User-1.png) | ![Windows 10 Welcome Login](Screenshots/Workflow_Execution_Declined-00-Enabling-Disabled-User-2.png) |
 
 ---
 
@@ -422,14 +423,17 @@ Before running the validation tests, I created a test domain user account in Act
 
 | Second Interactive Alert Prompt in Slack | Browser Webhook Response (`?decision=decline`) |
 | :---: | :---: |
-| ![Second Alert Prompt in Slack](Screenshots/Workflow_Execution_Declined-1.png) | ![Browser Webhook Decline](Screenshots/Workflow_Execution_Declined-2.png) |
+| ![Second Slack Alert Prompt](Screenshots/Workflow_Execution_Declined-1.png) | ![Browser Decline Webhook](Screenshots/Workflow_Execution_Declined-2.png) |
 
 9. **Decision Router Evaluates Decline & Investigation Warning Sent to Slack:** Verified in `Splunk-AD-Local` that `Decision_Router` extracted `"decline"`, bypassed `AD_Disable_User`, and executed `Notify_Alert_Dismissed` (`"status": 200`), posting the warning message in `#splunk_alerts` instructing the analyst to monitor the account.
 
 | Local `Decision_Router` Evaluates Decline | Slack Warning (`Account: JW123 has NOT been disabled.`) |
 | :---: | :---: |
-| ![Decision Router Decline](Screenshots/Workflow_Execution_Declined-3.png) | ![Slack Investigation Warning](Screenshots/Workflow_Execution_Declined-4.png) |
+| ![Decision Router Result Decline](Screenshots/Workflow_Execution_Declined-3.png) | ![Slack Warning Not Disabled](Screenshots/Workflow_Execution_Declined-4.png) |
 
-	## 👨‍💻 Author
+---
 
-**Abdelrahman Elzein**
+## 👤 Author
+
+**Abdelrahman Elzein**  
+GitHub: [@Abdelrahman-Elzein](https://github.com/Abdelrahman-Elzein)
